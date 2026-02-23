@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Lyric Finder</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #050505;
+        background: radial-gradient(circle at top right, #1e2a44, #050505);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .background-blobs {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 210, 255, 0.15) 0%,
+          rgba(58, 123, 213, 0) 70%
+        );
+        filter: blur(60px);
+        border-radius: 50%;
+        z-index: -1;
+        animation: float 15s infinite alternate ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translate(-30%, -30%) scale(1);
+        }
+        100% {
+          transform: translate(10%, 10%) scale(1.1);
+        }
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 30px;
+        width: 450px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        max-height: 90vh;
+        overflow-y: auto;
+        transition: transform 0.3s ease;
+      }
+
+      h1 {
+        font-weight: 600;
+        letter-spacing: -1px;
+        margin-bottom: 5px;
+      }
+
+      h1 span {
+        background: linear-gradient(90deg, #00d2ff, #9d50bb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      header p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+      }
+
+      .input-group input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        margin: 12px 0;
+        border-radius: 15px;
+        color: white;
+        outline: none;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .input-group input:focus {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #00d2ff;
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+      }
+
+      #searchBtn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        border: none;
+        border-radius: 15px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+        box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+      }
+
+      #searchBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 25px rgba(0, 210, 255, 0.3);
+        filter: brightness(1.1);
+      }
+
+      #searchBtn:active {
+        transform: translateY(0);
+      }
+
+      .lyric {
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+        max-height: 300px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        text-align: left;
+        border: 1px dashed rgba(255, 255, 255, 0.1);
+      }
+
+      .lyric::-webkit-scrollbar {
+        width: 4px;
+      }
+      .lyric::-webkit-scrollbar-thumb {
+        background: rgba(0, 210, 255, 0.5);
+        border-radius: 10px;
+      }
+
+      .hidden {
+        display: none;
+      }
+      .secondary-btn {
+        background: transparent;
+        border: 1px solid rgba(0, 210, 255, 0.5);
+        color: #00d2ff;
+        margin-top: 20px;
+        padding: 10px 25px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .secondary-btn:hover {
+        background: rgba(0, 210, 255, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-blobs"></div>
+
+    <div class="glass-card" id="main-card">
+      <header>
+        <h1>Music<span>Lyrics</span></h1>
+        <p>Find the soul behind the sound</p>
+      </header>
+
+      <div class="input-group">
+        <input
+          type="text"
+          class="artist"
+          placeholder="Artist Name..."
+          autocomplete="off"
+        />
+        <input
+          type="text"
+          class="song"
+          placeholder="Song Title..."
+          autocomplete="off"
+        />
+        <button id="searchBtn">Find Lyrics</button>
+      </div>
+
+      <div class="lyric">Your lyrics will appear here...</div>
+
+      <div id="result-section" class="hidden">
+        <hr style="opacity: 0.1; margin: 20px 0" />
+        <h2 id="display-title"></h2>
+        <div id="lyrics-content"></div>
+        <button class="secondary-btn">New Search</button>
+      </div>
+    </div>
+
+    <script>
+      let search = document.getElementById("searchBtn");
+      let inp1 = document.querySelector(".artist");
+      let inp2 = document.querySelector(".song");
+      let lyric = document.querySelector(".lyric");
+
+      search.addEventListener("click", async function add() {
+        const artist = inp1.value.trim();
+        const song = inp2.value.trim();
+
+        if (!artist || !song) {
+          lyric.textContent = "Please enter both fields.";
+          return;
+        }
+
+        lyric.textContent = "Searching...";
+
+        try {
+          let URL = `https://api.lyrics.ovh/v1/${artist}/${song}`;
+          let promise = await fetch(URL);
+          let data = await promise.json();
+
+          if (data.lyrics) {
+            lyric.textContent = data.lyrics;
+          } else {
+            lyric.textContent = "Lyrics not found. Check spelling.";
+          }
+        } catch (error) {
+          lyric.textContent = "Error connecting to service.";
+        }
+      });
+    </script>
+  </body>
+</html>

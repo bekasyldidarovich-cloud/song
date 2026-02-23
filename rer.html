@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song Lyrics - Premium Finder</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #0f0c29;
+        background: linear-gradient(135deg, #1c1b2b, #302b63, #0f0c29);
+        min-height: 100vh;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .background-blobs {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle at top right, #00d2ff, #3a7bd5);
+        filter: blur(150px);
+        border-radius: 50%;
+        z-index: -1;
+        top: -150px;
+        right: -150px;
+        opacity: 0.6;
+      }
+
+      .lyrics-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 50px;
+      }
+
+      .back-link {
+        text-decoration: none;
+        color: #00d2ff;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 1rem;
+      }
+
+      .back-link:hover {
+        color: #ffffff;
+        transform: translateX(-5px);
+      }
+
+      .brand span {
+        color: #00d2ff;
+        font-weight: 700;
+      }
+
+      .song-info {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .song-info h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #ffffff, #00d2ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .song-info h2 {
+        font-size: 1.7rem;
+        font-weight: 400;
+        color: #00d2ff;
+        letter-spacing: 1.5px;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-container {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 35px;
+        padding: 50px 40px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      #lyrics-display {
+        font-size: 1rem;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        text-align: left;
+        overflow-y: auto;
+        max-height: 65vh;
+        padding-right: 15px;
+        color: rgba(255, 255, 255, 0.95);
+        height: 470px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #00d2ff;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-blobs"></div>
+
+    <div class="lyrics-wrapper">
+      <nav class="top-nav">
+        <a href="index.html" class="back-link">← Back to Search</a>
+        <div class="brand">Music<span>Lyrics</span></div>
+      </nav>
+
+      <main class="content-area">
+        <header class="song-info">
+          <h1 id="song">Song Title</h1>
+          <h2 id="artist">Artist Name</h2>
+        </header>
+
+        <div class="glass-container">
+          <div id="lyrics-display">
+            <p class="lyric-text">Wait, I'm loading the soul of the song...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      let lyrics = localStorage.getItem("lyrics-display");
+      let artist = localStorage.getItem("artist");
+      let song = localStorage.getItem("song");
+
+      document.getElementById("song").textContent = song || "Song not found";
+      document.getElementById("artist").textContent =
+        artist || "Artist not found";
+      document.querySelector(".lyric-text").textContent =
+        lyrics || "Lyrics not found!";
+    </script>
+  </body>
+</html>
